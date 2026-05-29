@@ -1,0 +1,32 @@
+{% extends "books/base.html" %}
+
+{% block content %}
+<h1>Информация</h1>
+
+<p style="margin-top:20px; max-width:700px;">
+Это онлайн-библиотека школьной программы.
+Здесь можно хранить книги по классам и предметам.
+</p>
+
+<p style="margin-top:20px;">
+    <a href="/catalog/">Выбрать книгу</a>
+</p>
+{% endblock %}
+
+{% extends "books/base.html" %}
+
+{% block content %}
+<h1>Выберите книгу</h1>
+
+<div class="books-grid">
+    {% for book in books %}
+        <div class="book-card">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+            <p>{{ book.grade }} класс</p>
+        </div>
+    {% empty %}
+        <p>Пока книг нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}
